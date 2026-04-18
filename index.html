@@ -1,0 +1,483 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Family Diet Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f5f5f5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* User selector */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.user-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.user-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f0f0f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.user-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #4CAF50;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(76,175,80,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Add meal card */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-card h2 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #ddd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: inherit;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resize: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="file"] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #4CAF50;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.97);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Admin menu feature (only visible to you) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.admin-section {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #FFF3E0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px dashed #FF9800;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.admin-section h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #E65100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-admin {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #FF9800;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Meal entries list */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.entries-list {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 8px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-user {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4CAF50;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-date {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-nutrition {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f9f9f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(4, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nutrition-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nutrition-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #888;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nutrition-value {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.meal-photo {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delete-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ff4444;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.empty-state {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- User selector --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="user-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="user-btn" data-user="me"&gt;👩‍🦰 Me&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="user-btn" data-user="mum"&gt;👩 Mum&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="user-btn" data-user="brother"&gt;👦 Brother&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Add meal form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="add-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;➕ Add what you ate&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="mealText" rows="3" placeholder="Example: 1.5 cups of rice + chicken curry, 200ml milk..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="file" id="mealPhoto" accept="image/*" capture="environment"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-primary" id="saveBtn"&gt;Save meal&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Admin section (only visible for 'me' user) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="adminSection" class="admin-section" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;🔧 Admin: Restaurant Menu Helper&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 14px; margin-bottom: 12px;"&gt;Take a photo of a restaurant menu → we'll show you dish suggestions (no AI yet, but you can add later)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="file" id="menuPhoto" accept="image/*" capture="environment"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-primary btn-admin" id="menuHelperBtn"&gt;Suggest dishes from menu&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="menuSuggestions" style="margin-top: 12px; font-size: 14px; background: white; padding: 12px; border-radius: 12px; display: none;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Past meals --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="margin-bottom: 12px;"&gt;📋 Past meals&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="entriesList" class="entries-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="empty-state"&gt;No meals yet. Add your first meal above!&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- DATA MANAGEMENT ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getMeals() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meals = localStorage.getItem('familyDietMeals');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return meals ? JSON.parse(meals) : [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveMeals(meals) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem('familyDietMeals', JSON.stringify(meals));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addMeal(meal) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meals = getMeals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>meals.unshift(meal); // newest first</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveMeals(meals);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderMeals();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteMeal(index) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meals = getMeals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>meals.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveMeals(meals);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderMeals();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Simple nutrition estimation (since no AI yet)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function estimateNutrition(text) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Very basic estimation - you can expand this</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let calories = 0, protein = 0, carbs = 0, fiber = 0;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lowerText = text.toLowerCase();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('rice')) calories += 200;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('chicken')) { calories += 250; protein += 25; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('curry')) calories += 150;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('milk')) { calories += 120; protein += 8; carbs += 12; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('bread')) { calories += 150; carbs += 25; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('egg')) { calories += 70; protein += 6; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('salad')) { calories += 50; fiber += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lowerText.includes('pasta')) { calories += 220; carbs += 40; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (calories === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calories = 300; // default guess</p>
+<p class="p1"><span class="Apple-converted-space">            </span>protein = 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>carbs = 30;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fiber = 3;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return { calories, protein, carbs, fiber };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- RENDER MEALS ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderMeals() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meals = getMeals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('entriesList');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentUser = getCurrentUser();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (meals.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = '&lt;div class="empty-state"&gt;No meals yet. Add your first meal above!&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = meals.map((meal, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Only show meals for current user</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (meal.user !== currentUser) return '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = new Date(meal.timestamp);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="meal-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="meal-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="meal-user"&gt;${meal.user}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="meal-date"&gt;${dateStr}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="meal-text"&gt;${escapeHtml(meal.text)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="meal-nutrition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="nutrition-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-label"&gt;🔥 Calories&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-value"&gt;${meal.nutrition.calories}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="nutrition-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-label"&gt;💪 Protein&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-value"&gt;${meal.nutrition.protein}g&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="nutrition-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-label"&gt;🍚 Carbs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-value"&gt;${meal.nutrition.carbs}g&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="nutrition-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-label"&gt;🌾 Fiber&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="nutrition-value"&gt;${meal.nutrition.fiber}g&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${meal.photo ? `&lt;img src="${meal.photo}" class="meal-photo" alt="Meal photo"&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="delete-btn" onclick="deleteMeal(${idx})"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return str.replace(/[&amp;&lt;&gt;]/g, function(m) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&amp;') return '&amp;amp;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&lt;') return '&amp;lt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&gt;') return '&amp;gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return m;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- USER MANAGEMENT ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getCurrentUser() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return localStorage.getItem('currentUser') || 'me';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setCurrentUser(user) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem('currentUser', user);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.user-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (btn.dataset.user === user) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Show/hide admin section (only for 'me')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const adminSection = document.getElementById('adminSection');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (user === 'me') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>adminSection.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>adminSection.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderMeals();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- SAVE MEAL WITH PHOTO ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveMeal() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const text = document.getElementById('mealText').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!text) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('Please describe what you ate');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const photoFile = document.getElementById('mealPhoto').files[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentUser = getCurrentUser();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (photoFile) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reader.onload = function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const nutrition = estimateNutrition(text);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const meal = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>user: currentUser,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: text,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>photo: e.target.result,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>nutrition: nutrition,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>timestamp: Date.now()</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addMeal(meal);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('mealText').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('mealPhoto').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reader.readAsDataURL(photoFile);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nutrition = estimateNutrition(text);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const meal = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>user: currentUser,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>text: text,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>photo: null,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>nutrition: nutrition,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timestamp: Date.now()</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>addMeal(meal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('mealText').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- MENU HELPER (placeholder) ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleMenuHelper() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const menuFile = document.getElementById('menuPhoto').files[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!menuFile) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('Please take a photo of the restaurant menu first');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reader.onload = function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const suggestionsDiv = document.getElementById('menuSuggestions');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Placeholder suggestions - you can later replace with AI</p>
+<p class="p1"><span class="Apple-converted-space">            </span>suggestionsDiv.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>suggestionsDiv.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;strong&gt;📋 Suggested dishes (based on menu photo):&lt;/strong&gt;&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>• Grilled chicken salad - High protein, low carb&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>• Vegetable stir fry - High fiber, medium calories&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>• Fish with steamed veggies - Lean protein&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>• Tofu bowl - Plant-based protein&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;em&gt;💡 Tip: To get real AI suggestions, you can later add OpenAI API key&lt;/em&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reader.readAsDataURL(menuFile);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- INITIALIZE ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Set up user buttons</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.user-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setCurrentUser(btn.dataset.user);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('saveBtn').addEventListener('click', saveMeal);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('menuHelperBtn').addEventListener('click', handleMenuHelper);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Load current user</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const savedUser = getCurrentUser();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setCurrentUser(savedUser);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>init();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
